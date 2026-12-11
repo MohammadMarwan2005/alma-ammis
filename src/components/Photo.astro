@@ -1,0 +1,37 @@
+---
+// One gallery photo: WebP in several sizes, lazy-loaded, opens in the lightbox.
+// Without JavaScript the link still opens the large image.
+import { Image, getImage } from 'astro:assets';
+import type { Photo } from '../data/site';
+
+interface Props {
+  photo: Photo;
+  sizes: string;
+  group: string;
+  crop?: string; // CSS aspect-ratio, e.g. "4 / 5"
+}
+const { photo, sizes, group, crop } = Astro.props;
+const large = await getImage({
+  src: photo.src,
+  width: Math.min(photo.src.width, 2000),
+  format: 'webp',
+  quality: 82,
+});
+const widths = [400, 700, 1000, 1400].filter((w) => w < photo.src.width).concat(photo.src.width > 1400 ? [] : [photo.src.width]);
+---
+<figure class="photo">
+  <a href={large.src} data-lightbox={group} data-caption={photo.caption} aria-label={`Open “${photo.caption}” full screen`}>
+    <Image
+      src={photo.src}
+      alt={photo.alt}
+      format="webp"
+      widths={widths}
+      sizes={sizes}
+      quality={78}
+      loading="lazy"
+      decoding="async"
+      style={crop ? `aspect-ratio: ${crop}; object-fit: cover` : undefined}
+    />
+  </a>
+  <figcaption class="cap">{photo.caption}</figcaption>
+</figure>
