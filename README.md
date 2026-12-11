@@ -19,9 +19,14 @@ npm run build     # output in dist/
 npm run preview   # serve dist/ locally
 ```
 
-## Deploy (Cloudflare Pages, free)
-Connect the repo, build command `npm run build`, output directory `dist`.
-Then set the real domain in `astro.config.mjs` (`site`).
+## Deploy (Cloudflare, free)
+Live at https://alma-ammis.almaammis.workers.dev
+
+```
+npx wrangler login   # once
+npm run deploy       # builds and uploads dist/ as static files (wrangler.jsonc)
+```
+When the domain is bought, add it in Cloudflare (Workers › alma-ammis › Domains) and set `site` in `astro.config.mjs`.
 
 ## Fonts
 Self-hosted in `public/fonts/` (no Google Fonts request): Fraunces fixed to its Soft style
