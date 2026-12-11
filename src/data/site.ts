@@ -85,5 +85,21 @@ export const services: { title: string; text: string; image: ImageMetadata }[] =
   { title: 'Prints', text: 'Damascus photographs, printed and signed.', image: img('mosaic') },
 ];
 
-// The section stays hidden until there is at least one real quote.
-export const testimonials: { quote: string; name: string; context: string }[] = [];
+// "Kind words" from people who saw her work (friends, not clients — keep it honest).
+// First names only, with their permission. The section hides when the list is empty.
+export const testimonials: { quote: string; name: string; context?: string; photo?: Photo }[] = [
+  {
+    quote: 'Alma, what an artist! I love it.',
+    name: 'Sidra',
+    context: 'on “Hands and roses”',
+    photo: { src: img('wedding'), alt: 'A couple holding hands beside a bouquet of peach roses', caption: 'Hands and roses' },
+  },
+  {
+    quote: "I'm so happy for you. You're truly talented at this, and I know we'll see many more beautiful things from you.",
+    name: 'Reema',
+  },
+  {
+    quote: 'How are you this good at taking photos?!',
+    name: 'Shaza',
+  },
+];

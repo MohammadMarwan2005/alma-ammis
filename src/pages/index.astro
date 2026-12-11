@@ -89,7 +89,7 @@ const jsonLd = {
             <p class="count">{g.note} · {g.photos.length} {g.photos.length === 1 ? 'photograph' : 'photographs'}</p>
           </div>
           {g.photos.length > 2 ? (
-            <div class="masonry">
+            <div class={g.photos.length > 3 ? 'masonry' : 'row3'}>
               {g.photos.map((p) => <Photo photo={p} sizes={gallerySizes} group={g.id} />)}
             </div>
           ) : (
@@ -100,6 +100,30 @@ const jsonLd = {
         </section>
       ))}
     </div>
+
+    {testimonials.length > 0 && (
+      <section class="wrap kind" aria-labelledby="h-kind">
+        <div class="section-head">
+          <h2 id="h-kind">Kind words</h2>
+          <p class="count">From people who saw the work</p>
+        </div>
+        <div class="kind-grid">
+          {testimonials.map((t) => (
+            <figure>
+              <blockquote>“{t.quote}”</blockquote>
+              <figcaption>
+                {t.photo && (
+                  <a href="#randoms" class="kind-thumb" aria-label={`See ${t.photo.caption}`}>
+                    <Image src={t.photo.src} alt="" format="webp" widths={[96, 144]} sizes="48px" quality={70} loading="lazy" decoding="async" />
+                  </a>
+                )}
+                <span><span class="kind-name">{t.name}</span>{t.context && <span class="kind-ctx"> {t.context}</span>}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
 
     <section class="band" id="about" aria-labelledby="h-about">
       <div class="wrap about">
@@ -145,17 +169,6 @@ const jsonLd = {
         ))}
       </div>
     </section>
-
-    {testimonials.length > 0 && (
-      <section class="wrap quotes" aria-label="What clients say">
-        {testimonials.map((t) => (
-          <figure>
-            <blockquote>“{t.quote}”</blockquote>
-            <figcaption class="cap">{t.name} · {t.context}</figcaption>
-          </figure>
-        ))}
-      </section>
-    )}
 
     <section class="band" id="contact" aria-labelledby="h-contact">
       <div class="wrap contact">
@@ -325,6 +338,7 @@ const jsonLd = {
     .num { font-style: italic; color: var(--gold); font-size: .55em; margin-right: 14px; vertical-align: .25em; }
     .count { font-size: 15px; color: var(--dim); }
     .masonry { columns: 3 280px; column-gap: 24px; }
+    .row3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 24px; align-items: start; }
     .photo { break-inside: avoid; margin: 0 0 28px; }
     .photo a { display: block; cursor: zoom-in; }
     .photo img { width: 100%; background: #1E1B18; }
@@ -348,10 +362,15 @@ const jsonLd = {
     .service h3 { font-size: 23px; line-height: 1.25; font-weight: 500; }
     .service p { font-size: 16px; color: #BDB4A7; }
 
-    .quotes { padding-block: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
-    .quotes figure { border-top: 1px solid var(--line); padding-top: 24px; }
-    .quotes blockquote { font-style: italic; font-size: 24px; line-height: 1.45; }
-
+    .kind { padding-block: 32px 56px; }
+    .kind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 32px; }
+    .kind figure { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .kind blockquote { font-style: italic; font-size: clamp(22px, 2.2vw, 26px); line-height: 1.45; }
+    .kind figcaption { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--dim); }
+    .kind-thumb { flex: none; display: block; width: 48px; height: 60px; overflow: hidden; border-radius: 2px; }
+    .kind-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .kind-name { color: var(--text); font-weight: 600; }
+    .kind-ctx { font-family: var(--serif); font-style: italic; }
     .contact { display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 64px); }
     .contact-text { flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px; }
     .contact-text > p { color: var(--soft); max-width: 26em; }
